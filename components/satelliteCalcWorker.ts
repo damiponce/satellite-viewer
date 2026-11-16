@@ -6,11 +6,15 @@ self.onmessage = async (e) => {
   const { type, payload } = e.data;
 
   if (type === 'init' && payload.tles && !satellites) {
-    await initWasm();
+    try {
+      await initWasm();
 
-    console.info('Initializing worker with TLEs:', payload.tles.length);
-    satellites = new Satellites(payload.tles);
-    self.postMessage({ type: 'ready' });
+      console.info('Initializing worker with TLEs:', payload.tles.length);
+      satellites = new Satellites(payload.tles);
+      self.postMessage({ type: 'ready' });
+    } catch (err: any) {
+      self.postMessage({ type: 'error', error: err?.message ?? String(err) });
+    }
   }
 
   if (type === 'propagate') {

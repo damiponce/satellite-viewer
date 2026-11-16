@@ -13,14 +13,14 @@ export interface InitOutput {
   readonly memory: WebAssembly.Memory;
   readonly __wbg_satellites_free: (a: number, b: number) => void;
   readonly satellites_new: (a: any) => [number, number, number];
-  readonly satellites_update: (a: number, b: number, c: number) => [number, number];
   readonly satellites_propagate: (a: number, b: bigint) => [number, number, number, number];
-  readonly __wbindgen_export_0: WebAssembly.Table;
+  readonly satellites_update: (a: number, b: number, c: number) => [number, number];
+  readonly __wbindgen_free: (a: number, b: number, c: number) => void;
   readonly __wbindgen_malloc: (a: number, b: number) => number;
   readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+  readonly __wbindgen_export_3: WebAssembly.Table;
   readonly __externref_table_dealloc: (a: number) => void;
   readonly __externref_table_alloc: () => number;
-  readonly __wbindgen_free: (a: number, b: number, c: number) => void;
   readonly __wbindgen_start: () => void;
 }
 
